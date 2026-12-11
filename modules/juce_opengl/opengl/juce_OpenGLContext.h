@@ -290,10 +290,11 @@ public:
 
     /** Enables or disables continuous repainting.
         If set to true, the context will run a loop, re-rendering itself without waiting
-        for triggerRepaint() to be called, at a frequency determined by the swap interval
-        (see setSwapInterval). If false, then after each render callback, it will wait for
-        another call to triggerRepaint() before rendering again. If component painting is
-        enabled, repaint() will likewise cause the context to render itself.
+        for triggerRepaint() to be called. On macOS and Windows, each frame is triggered
+        by the vertical blank of the display showing the context, so it renders at that
+        display's refresh rate. On other platforms the frequency is determined by the
+        swap interval (see setSwapInterval). If false, then after each render callback,
+        it will wait for another call to triggerRepaint() before rendering again.
         This is disabled by default.
         @see setSwapInterval
     */
@@ -357,7 +358,11 @@ public:
         and greater numbers indicate that it should swap less often (this has no effect
         on macOS).
 
-        By default, this will be set to 1.
+        By default, this will be set to 1. The exception is Windows with continuous
+        repainting enabled, where it defaults to 0: frames are already paced by the
+        display's vertical blank, and on some drivers a blocking swap holds up every
+        window operation in the process. Calling setContinuousRepainting() restores the
+        default for the new mode.
 
         Returns true if it sets the value successfully - some platforms won't support
         this setting.
