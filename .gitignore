@@ -72,5 +72,3 @@ CMakeUserPresets.json
 
 examples/DemoRunner/Builds/
 extras/Projucer/JUCECompileEngine.dylib
-extras/Projucer/Builds/
-Projucer.app
